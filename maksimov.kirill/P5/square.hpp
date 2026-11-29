@@ -1,5 +1,5 @@
-#ifndef MAKSIMOV_SQUARE_HPP
-#define MAKSIMOV_SQUARE_HPP
+#ifndef SQUARE_HPP
+#define SQUARE_HPP
 #include "shape.hpp"
 
 namespace maksimov

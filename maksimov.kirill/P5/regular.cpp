@@ -5,19 +5,17 @@
 
 namespace maksimov
 {
-  namespace detail
-  {
-    const double pi = 3.14159265358979323846;
-    const double minVertexCount = 3;
-  }
+  const double pi = 3.14159265358979323846;
+  const double minVertexCount = 3;
+  const double two = 2;
 }
 
-maksimov::Regular::Regular(point_t center, double R, double n):
+maksimov::Regular::Regular(point_t center, double r, double n):
   center_(center),
-  R_(R),
+  r_(r),
   n_(n)
 {
-  if (R <= 0)
+  if (r <= 0)
   {
     throw std::invalid_argument("Radius must be positive");
   }
@@ -29,40 +27,40 @@ maksimov::Regular::Regular(point_t center, double R, double n):
 
 double maksimov::Regular::getArea() const
 {
-  return n_ * R_ * R_ * std::sin(2.0 * detail::pi / n_) / 2.0;
+  return n_ * r_ * r_ * std::sin(two * pi / n_) / two;
 }
 
 maksimov::rectangle_t maksimov::Regular::getFrameRect() const
 {
   const std::size_t count = static_cast< std::size_t >(n_);
-  double minX = 0.0;
-  double maxX = 0.0;
-  double minY = 0.0;
-  double maxY = 0.0;
+  double min_x = 0;
+  double max_x = 0;
+  double min_y = 0;
+  double max_y = 0;
   for (std::size_t i = 0; i < count; ++i)
   {
-    const double angle = 2.0 * detail::pi * i / n_;
-    const double x = center_.x + R_ * std::cos(angle);
-    const double y = center_.y + R_ * std::sin(angle);
-    if (i == 0 || x < minX)
+    const double angle = two * pi * i / n_;
+    const double x = center_.x + r_ * std::cos(angle);
+    const double y = center_.y + r_ * std::sin(angle);
+    if (i == 0 || x < min_x)
     {
-      minX = x;
+      min_x = x;
     }
-    if (i == 0 || x > maxX)
+    if (i == 0 || x > max_x)
     {
-      maxX = x;
+      max_x = x;
     }
-    if (i == 0 || y < minY)
+    if (i == 0 || y < min_y)
     {
-      minY = y;
+      min_y = y;
     }
-    if (i == 0 || y > maxY)
+    if (i == 0 || y > max_y)
     {
-      maxY = y;
+      max_y = y;
     }
   }
-  const point_t center{(minX + maxX) / 2.0, (minY + maxY) / 2.0};
-  return rectangle_t{center, maxX - minX, maxY - minY};
+  const point_t center{(min_x + max_x) / two, (min_y + max_y) / two};
+  return rectangle_t{center, max_x - min_x, max_y - min_y};
 }
 
 void maksimov::Regular::move(point_t target)
@@ -82,5 +80,5 @@ void maksimov::Regular::scale(double k)
   {
     throw std::invalid_argument("Scale coefficient must be positive");
   }
-  R_ *= k;
+  r_ *= k;
 }

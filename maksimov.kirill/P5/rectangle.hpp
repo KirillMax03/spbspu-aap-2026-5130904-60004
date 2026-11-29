@@ -1,5 +1,5 @@
-#ifndef MAKSIMOV_RECTANGLE_HPP
-#define MAKSIMOV_RECTANGLE_HPP
+#ifndef RECTANGLE_HPP
+#define RECTANGLE_HPP
 #include "shape.hpp"
 
 namespace maksimov

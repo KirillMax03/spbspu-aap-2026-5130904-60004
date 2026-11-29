@@ -1,5 +1,5 @@
-#ifndef MAKSIMOV_REGULAR_HPP
-#define MAKSIMOV_REGULAR_HPP
+#ifndef REGULAR_HPP
+#define REGULAR_HPP
 #include "shape.hpp"
 
 namespace maksimov
@@ -7,7 +7,7 @@ namespace maksimov
   class Regular: public Shape
   {
   public:
-    Regular(point_t center, double R, double n);
+    Regular(point_t center, double r, double n);
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t target) override;
@@ -16,7 +16,7 @@ namespace maksimov
 
   private:
     point_t center_;
-    double R_;
+    double r_;
     double n_;
   };
 }

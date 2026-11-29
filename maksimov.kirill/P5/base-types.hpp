@@ -1,5 +1,5 @@
-#ifndef MAKSIMOV_BASE_TYPES_HPP
-#define MAKSIMOV_BASE_TYPES_HPP
+#ifndef BASE_TYPES_HPP
+#define BASE_TYPES_HPP
 
 namespace maksimov
 {

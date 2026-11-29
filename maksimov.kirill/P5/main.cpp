@@ -7,6 +7,7 @@
 
 namespace maksimov
 {
+  const double two = 2;
   struct shape_entry_t
   {
     Shape* shape;
@@ -22,29 +23,29 @@ namespace maksimov
     for (std::size_t i = 0; i < count; ++i)
     {
       const rectangle_t frame = entries[i].shape->getFrameRect();
-      const double left = frame.pos.x - frame.width / 2;
-      const double right = frame.pos.x + frame.width / 2;
-      const double bottom = frame.pos.y - frame.height / 2;
-      const double top = frame.pos.y + frame.height / 2;
-      if (i == 0 || left < minX)
+      const double left = frame.pos.x - frame.width / two;
+      const double right = frame.pos.x + frame.width / two;
+      const double bottom = frame.pos.y - frame.height / two;
+      const double top = frame.pos.y + frame.height / two;
+      if (i == 0 || left < min_x)
       {
-        minX = left;
+        min_x = left;
       }
-      if (i == 0 || right > maxX)
+      if (i == 0 || right > max_x)
       {
-        maxX = right;
+        max_x = right;
       }
-      if (i == 0 || bottom < minY)
+      if (i == 0 || bottom < min_y)
       {
-        minY = bottom;
+        min_y = bottom;
       }
-      if (i == 0 || top > maxY)
+      if (i == 0 || top > max_y)
       {
-        maxY = top;
+        max_y = top;
       }
     }
-    const point_t center{(minX + maxX) / 2, (minY + maxY) / 2};
-    return rectangle_t{center, maxX - minX, maxY - minY};
+    const point_t center{(min_x + max_x) / 2, (min_y + max_y) / 2};
+    return rectangle_t{center, max_x - min_x, max_y - min_y};
   }
 
   static void printRect(const rectangle_t& frame)
@@ -94,10 +95,18 @@ int main()
     const maksimov::point_t hexagonCenter{-3.0, 2.0};
     const maksimov::point_t triangleCenter{2.0, -4.0};
 
-    maksimov::Rectangle rect(rectCenter, 4.0, 2.0);
-    maksimov::Square square(squareCenter, 3.0);
-    maksimov::Regular hexagon(hexagonCenter, 2.0, 6.0);
-    maksimov::Regular triangle(triangleCenter, 1.5, 3.0);
+    const double rectWidth = 4.0;
+    const double rectHeight = 2.0;
+    const double squareSide = 3.0;
+    const double hexagonRadius = 2.0;
+    const double hexagonVertices = 6.0;
+    const double triangleRadius = 1.5;
+    const double triangleVertices = 3.0;
+
+    maksimov::Rectangle rect(rectCenter, rectWidth, rectHeight);
+    maksimov::Square square(squareCenter, squareSide);
+    maksimov::Regular hexagon(hexagonCenter, hexagonRadius, hexagonVertices);
+    maksimov::Regular triangle(triangleCenter, triangleRadius, triangleVertices);
 
     maksimov::shape_entry_t entries[] = {
       {&rect, rectCenter},
