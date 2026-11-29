@@ -16,10 +16,10 @@ namespace maksimov
 
   static rectangle_t computeBoundingFrame(const shape_entry_t* entries, std::size_t count)
   {
-    double minX = 0;
-    double maxX = 0;
-    double minY = 0;
-    double maxY = 0;
+    double min_x = 0;
+    double max_x = 0;
+    double min_y = 0;
+    double max_y = 0;
     for (std::size_t i = 0; i < count; ++i)
     {
       const rectangle_t frame = entries[i].shape->getFrameRect();

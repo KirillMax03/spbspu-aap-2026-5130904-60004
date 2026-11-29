@@ -19,7 +19,7 @@ maksimov::Regular::Regular(point_t center, double r, double n):
   {
     throw std::invalid_argument("Radius must be positive");
   }
-  if (n < detail::minVertexCount || std::floor(n) != n)
+  if (n < minVertexCount || std::floor(n) != n)
   {
     throw std::invalid_argument("Number of vertices must be an integer not less than 3");
   }
