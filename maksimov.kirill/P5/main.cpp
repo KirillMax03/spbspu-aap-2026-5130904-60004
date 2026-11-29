@@ -7,7 +7,8 @@
 
 namespace maksimov
 {
-  const double two = 2;
+  const double two = 2.0;
+
   struct shape_entry_t
   {
     Shape* shape;
@@ -16,10 +17,10 @@ namespace maksimov
 
   static rectangle_t computeBoundingFrame(const shape_entry_t* entries, std::size_t count)
   {
-    double min_x = 0;
-    double max_x = 0;
-    double min_y = 0;
-    double max_y = 0;
+    double min_x = 0.0;
+    double max_x = 0.0;
+    double min_y = 0.0;
+    double max_y = 0.0;
     for (std::size_t i = 0; i < count; ++i)
     {
       const rectangle_t frame = entries[i].shape->getFrameRect();
@@ -44,7 +45,7 @@ namespace maksimov
         max_y = top;
       }
     }
-    const point_t center{(min_x + max_x) / 2, (min_y + max_y) / 2};
+    const point_t center{(min_x + max_x) / two, (min_y + max_y) / two};
     return rectangle_t{center, max_x - min_x, max_y - min_y};
   }
 
@@ -55,7 +56,7 @@ namespace maksimov
 
   static void printInfo(const shape_entry_t* entries, std::size_t count)
   {
-    double total = 0;
+    double total = 0.0;
     for (std::size_t i = 0; i < count; ++i)
     {
       const double area = entries[i].shape->getArea();
@@ -127,14 +128,14 @@ int main()
       return 1;
     }
 
-    double k = 0;
+    double k = 0.0;
     std::cout << "Enter scaling coefficient: ";
     if (!(std::cin >> k))
     {
       std::cerr << "Error: coefficient must be a number\n";
       return 1;
     }
-    if (k <= 0)
+    if (k <= 0.0)
     {
       std::cerr << "Error: coefficient must be positive\n";
       return 1;
