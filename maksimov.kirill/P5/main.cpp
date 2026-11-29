@@ -111,10 +111,10 @@ int main()
     maksimov::Regular triangle(triangleCenter, triangleRadius, triangleVertices);
 
     maksimov::shape_entry_t entries[] = {
-      {&rect, rectCenter},
-      {&square, squareCenter},
-      {&hexagon, hexagonCenter},
-      {&triangle, triangleCenter},
+        {&rect, rectCenter},
+        {&square, squareCenter},
+        {&hexagon, hexagonCenter},
+        {&triangle, triangleCenter},
     };
     const std::size_t count = sizeof(entries) / sizeof(entries[0]);
 
