@@ -4,78 +4,99 @@
 
 namespace maksimov
 {
-  struct SumDupCount
+  struct ISeqProperty
   {
-    SumDupCount();
-    void operator()(int num);
+  public:
+    virtual ~ISeqProperty() = default;
+
     std::size_t operator()() const;
+    void operator()(int value);
 
   private:
-    const std::size_t min_length_;
+    virtual std::size_t getResult() const = 0;
+    virtual void addValue(int value) = 0;
+  };
+
+  class SumDupProperty: public ISeqProperty
+  {
+  public:
+    SumDupProperty();
+
+  private:
     long long pre1_;
     long long pre2_;
     std::size_t count_;
     std::size_t matches_;
+
+    std::size_t getResult() const override;
+    void addValue(int value) override;
   };
 }
 
-maksimov::SumDupCount::SumDupCount():
-  min_length_(3),
+std::size_t maksimov::ISeqProperty::operator()() const
+{
+  return getResult();
+}
+
+void maksimov::ISeqProperty::operator()(int value)
+{
+  addValue(value);
+}
+
+maksimov::SumDupProperty::SumDupProperty():
   pre1_(0),
   pre2_(0),
   count_(0),
   matches_(0)
 {}
 
-void maksimov::SumDupCount::operator()(int num)
+std::size_t maksimov::SumDupProperty::getResult() const
 {
-  ++count_;
-  if (count_ >= min_length_ && num == pre1_ + pre2_)
-  {
-    ++matches_;
-  }
-  pre2_ = pre1_;
-  pre1_ = num;
-}
-
-std::size_t maksimov::SumDupCount::operator()() const
-{
-  if (count_ < min_length_)
+  const std::size_t min_length = 3;
+  if (count_ < min_length)
   {
     throw std::length_error("Error: sequence too short");
   }
   return matches_;
 }
 
+void maksimov::SumDupProperty::addValue(int value)
+{
+  const std::size_t previous_count = 2;
+  if (count_ >= previous_count && value == pre1_ + pre2_)
+  {
+    ++matches_;
+  }
+  ++count_;
+  pre2_ = pre1_;
+  pre1_ = value;
+}
+
 int main()
 {
   try
   {
-    maksimov::SumDupCount counter;
-    int value = 0;
+    maksimov::SumDupProperty property;
     while (true)
     {
-      if (!(std::cin >> value))
+      int num = 0;
+      if (!(std::cin >> num))
       {
-        throw std::invalid_argument("Error: invalid input format");
+        std::cerr << "Error: invalid input format\n";
+        return 1;
       }
-      if (value == 0)
+      if (num == 0)
       {
         break;
       }
-      counter(value);
+      property(num);
     }
-    std::cout << counter() << "\n";
-    return 0;
+    std::cout << property() << "\n";
   }
-  catch (const std::invalid_argument &e)
-  {
-    std::cerr << e.what() << "\n";
-    return 1;
-  }
-  catch (const std::length_error &e)
+  catch (const std::length_error& e)
   {
     std::cerr << e.what() << "\n";
     return 2;
   }
+  return 0;
 }
