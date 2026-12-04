@@ -146,6 +146,7 @@ int main()
       {triangle_x, triangle_y},
       {square_x, square_y},
     };
+
     maksimov::scaleAll(figures, centers, pivot, k);
     std::cout << "After scaling:\n";
     maksimov::printInfo(figures);
