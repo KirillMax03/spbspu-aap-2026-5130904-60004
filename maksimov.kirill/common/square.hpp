@@ -1,13 +1,14 @@
-#ifndef REGULAR_HPP
-#define REGULAR_HPP
+#ifndef SQUARE_HPP
+#define SQUARE_HPP
 #include "shape.hpp"
 
 namespace maksimov
 {
-  class Regular: public Shape
+  class Square: public Shape
   {
   public:
-    Regular(point_t center, double r, double n);
+    Square(point_t center, double a);
+    Shape *clone() const override;
     double getArea() const override;
     rectangle_t getFrameRect() const override;
     void move(point_t target) override;
@@ -16,8 +17,7 @@ namespace maksimov
 
   private:
     point_t center_;
-    double r_;
-    double n_;
+    double a_;
   };
 }
 

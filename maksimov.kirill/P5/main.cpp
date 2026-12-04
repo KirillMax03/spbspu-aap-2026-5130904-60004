@@ -1,9 +1,9 @@
 #include <cstddef>
 #include <exception>
 #include <iostream>
-#include "rectangle.hpp"
-#include "regular.hpp"
-#include "square.hpp"
+#include "../common/rectangle.hpp"
+#include "../common/regular.hpp"
+#include "../common/square.hpp"
 
 namespace maksimov
 {

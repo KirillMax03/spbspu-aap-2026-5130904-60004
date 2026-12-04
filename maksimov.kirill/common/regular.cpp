@@ -25,6 +25,11 @@ maksimov::Regular::Regular(point_t center, double r, double n):
   }
 }
 
+maksimov::Shape *maksimov::Regular::clone() const
+{
+  return new Regular(*this);
+}
+
 double maksimov::Regular::getArea() const
 {
   return n_ * r_ * r_ * std::sin(two * pi / n_) / two;

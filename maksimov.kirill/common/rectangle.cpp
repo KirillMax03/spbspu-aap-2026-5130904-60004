@@ -12,6 +12,11 @@ maksimov::Rectangle::Rectangle(point_t center, double width, double height):
   }
 }
 
+maksimov::Shape *maksimov::Rectangle::clone() const
+{
+  return new Rectangle(*this);
+}
+
 double maksimov::Rectangle::getArea() const
 {
   return w_ * h_;

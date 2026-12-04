@@ -11,6 +11,11 @@ maksimov::Square::Square(point_t center, double a):
   }
 }
 
+maksimov::Shape *maksimov::Square::clone() const
+{
+  return new Square(*this);
+}
+
 double maksimov::Square::getArea() const
 {
   return a_ * a_;
