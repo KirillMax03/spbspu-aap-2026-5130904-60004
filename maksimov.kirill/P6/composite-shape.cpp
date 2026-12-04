@@ -5,7 +5,7 @@
 
 maksimov::CompositeShape::CompositeShape() noexcept:
   data_(nullptr),
-  size_(0) 
+  size_(0)
 {
 }
 
