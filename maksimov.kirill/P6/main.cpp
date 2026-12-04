@@ -93,7 +93,7 @@ int main()
     const double square_y = 1.0;
     const double square_side = 3.0;
     const double hexagon_x = -3.0;
-    const double hexagon_y 2.0;
+    const double hexagon_y = 2.0;
     const double hexagon_radius = 2.0;
     const double hexagon_vertices = 6.0;
     const double triangle_x = 2.0;
