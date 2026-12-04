@@ -2,11 +2,10 @@
 #define COMPOSITE_SHAPE_HPP
 
 #include <cstddef>
+#include "shape.hpp"
 
 namespace maksimov
 {
-  class Shape;
-
   class CompositeShape
   {
   public:
@@ -18,8 +17,8 @@ namespace maksimov
     CompositeShape &operator=(const CompositeShape &other);
     CompositeShape &operator=(CompositeShape &&other) noexcept;
 
-    void append(const Shape &shape);
     void preappend(const Shape &shape);
+    void append(const Shape &shape);
     void add(std::size_t index, const Shape &shape);
 
     Shape &first();

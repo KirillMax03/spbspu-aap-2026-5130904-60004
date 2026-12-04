@@ -1,15 +1,15 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
 #include <utility>
-#include "../common/shape.hpp"
+#include "shape.hpp"
 
-maksimov::CompositeShape::CompositeShape() noexcept:
+maksimov::CompositeShape::CompositeShape() noexcept :
   data_(nullptr),
   size_(0)
 {
 }
 
-maksimov::CompositeShape::CompositeShape(const CompositeShape &other):
+maksimov::CompositeShape::CompositeShape(const CompositeShape &other) :
   data_(new Shape *[other.size_]),
   size_(0)
 {
@@ -28,7 +28,7 @@ maksimov::CompositeShape::CompositeShape(const CompositeShape &other):
   }
 }
 
-maksimov::CompositeShape::CompositeShape(CompositeShape &&other) noexcept:
+maksimov::CompositeShape::CompositeShape(CompositeShape &&other) noexcept :
   data_(other.data_),
   size_(other.size_)
 {
@@ -52,8 +52,12 @@ maksimov::CompositeShape &maksimov::CompositeShape::operator=(const CompositeSha
 
 maksimov::CompositeShape &maksimov::CompositeShape::operator=(CompositeShape &&other) noexcept
 {
-  std::swap(data_, other.data_);
-  std::swap(size_, other.size_);
+  if (this != &other)
+  {
+    clear();
+    std::swap(data_, other.data_);
+    std::swap(size_, other.size_);
+  }
   return *this;
 }
 
@@ -71,7 +75,7 @@ void maksimov::CompositeShape::add(std::size_t index, const Shape &shape)
 {
   if (index > size_)
   {
-    throw std::out_of_range("CompositeShape::add: index out of range");
+    throw std::out_of_range("Add index out of range");
   }
   Shape *const copy = shape.clone();
   Shape **next = nullptr;
@@ -122,7 +126,7 @@ maksimov::Shape &maksimov::CompositeShape::at(std::size_t index)
 {
   if (index >= size_)
   {
-    throw std::out_of_range("CompositeShape::at: index out of range");
+    throw std::out_of_range("At index out of range");
   }
   return *data_[index];
 }
@@ -131,7 +135,7 @@ const maksimov::Shape &maksimov::CompositeShape::at(std::size_t index) const
 {
   if (index >= size_)
   {
-    throw std::out_of_range("CompositeShape::at: index out of range");
+    throw std::out_of_range("At index out of range");
   }
   return *data_[index];
 }
@@ -167,7 +171,7 @@ void maksimov::CompositeShape::dropFirst()
 
 void maksimov::CompositeShape::dropLast()
 {
-  if (!empty())
+  if (size_ > 0)
   {
     remove(size_ - 1);
   }
