@@ -87,10 +87,24 @@ int main()
 {
   try
   {
-    const maksimov::Rectangle rect({0.0, 0.0}, 4.0, 2.0);
-    const maksimov::Square square({5.0, 1.0}, 3.0);
-    const maksimov::Regular hexagon({-3.0, 2.0}, 2.0, 6.0);
-    const maksimov::Regular triangle({2.0, -4.0}, 1.5, 3.0);
+    const double rectangle_width = 4.0;
+    const double rectangle_height = 2.0;
+    const double square_x = 5.0;
+    const double square_y = 1.0;
+    const double square_side = 3.0;
+    const double hexagon_x = -3.0;
+    const double hexagon_y 2.0;
+    const double hexagon_radius = 2.0;
+    const double hexagon_vertices = 6.0;
+    const double triangle_x = 2.0;
+    const double triangle_y = -4.0;
+    const double triangle_radius = 1.5;
+    const double triangle_vertices = 3.0;
+
+    const maksimov::Rectangle rect({0.0, 0.0}, rectangle_width, rectangle_height);
+    const maksimov::Square square({square_x, square_y}, square_side);
+    const maksimov::Regular hexagon({hexagon_x, hexagon_y}, hexagon_radius, hexagon_vertices);
+    const maksimov::Regular triangle({triangle_x, triangle_y}, triangle_radius, triangle_vertices);
 
     maksimov::CompositeShape figures;
     figures.append(rect);
@@ -127,10 +141,10 @@ int main()
     }
 
     maksimov::point_t centers[] = {
-      {-3.0, 2.0},
+      {hexagon_x, hexagon_y},
       {0.0, 0.0},
-      {2.0, -4.0},
-      {5.0, 1.0},
+      {triangle_x, triangle_y},
+      {square_x, square_y},
     };
     maksimov::scaleAll(figures, centers, pivot, k);
     std::cout << "After scaling:\n";
