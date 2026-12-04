@@ -47,8 +47,8 @@ namespace maksimov
 
   static void printRect(const rectangle_t &frame)
   {
-    std::cout « "Center (" « frame.pos.x « "; " « frame.pos.y « "), "
-              « "width " « frame.width « ", height " « frame.height;
+    std::cout << "Center (" << frame.pos.x << "; " << frame.pos.y << "), "
+              << "width " << frame.width << ", height " << frame.height;
   }
 
   static void printInfo(const CompositeShape &comp)
@@ -58,15 +58,15 @@ namespace maksimov
     {
       const double area = comp.get(i).getArea();
       total += area;
-      std::cout « "Figure: " « (i + 1) « " area " « area « "\n";
-      std::cout « "Bounding rectangle: ";
+      std::cout << "Figure: " << (i + 1) << " area " << area << "\n";
+      std::cout << "Bounding rectangle: ";
       printRect(comp.get(i).getFrameRect());
-      std::cout « "\n";
+      std::cout << "\n";
     }
-    std::cout « "Total: " « total « "\n";
-    std::cout « "Common bounding rectangle: ";
+    std::cout << "Total: " << total << "\n";
+    std::cout << "Common bounding rectangle: ";
     printRect(computeBoundingFrame(comp));
-    std::cout « "\n";
+    std::cout << "\n";
   }
 
   static void scaleAll(CompositeShape &comp, point_t *centers, const point_t pivot, const double k)
@@ -100,29 +100,29 @@ int main()
 
     maksimov::CompositeShape backup(figures);
     const maksimov::CompositeShape moved(std::move(backup));
-    std::cout « "Moved copy size: " « moved.size() « "\n";
+    std::cout << "Moved copy size: " << moved.size() << "\n";
 
-    std::cout « "Before scaling:\n";
+    std::cout << "Before scaling:\n";
     maksimov::printInfo(figures);
 
     maksimov::point_t pivot{0.0, 0.0};
-    std::cout « "Enter scaling point (x y): ";
-    if (!(std::cin » pivot.x » pivot.y))
+    std::cout << "Enter scaling point (x y): ";
+    if (!(std::cin >> pivot.x >> pivot.y))
     {
-      std::cerr « "Error: point coordinates must be numbers\n";
+      std::cerr << "Error: point coordinates must be numbers\n";
       return 1;
     }
 
     double k = 0.0;
-    std::cout « "Enter scaling coefficient: ";
-    if (!(std::cin » k))
+    std::cout << "Enter scaling coefficient: ";
+    if (!(std::cin >> k))
     {
-      std::cerr « "Error: coefficient must be a number\n";
+      std::cerr << "Error: coefficient must be a number\n";
       return 1;
     }
     if (k <= 0.0)
     {
-      std::cerr « "Error: coefficient must be positive\n";
+      std::cerr << "Error: coefficient must be positive\n";
       return 1;
     }
 
@@ -133,12 +133,12 @@ int main()
       {5.0, 1.0},
     };
     maksimov::scaleAll(figures, centers, pivot, k);
-    std::cout « "After scaling:\n";
+    std::cout << "After scaling:\n";
     maksimov::printInfo(figures);
   }
   catch (const std::exception &e)
   {
-    std::cerr « "Error: " « e.what() « "\n";
+    std::cerr << "Error: " << e.what() << "\n";
     return 2;
   }
 
