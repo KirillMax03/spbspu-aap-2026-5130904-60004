@@ -2,13 +2,8 @@
 #include <exception>
 #include <fstream>
 #include <stdexcept>
-
-namespace maksimov
-{
-  void readSize(const char *file_name, int &n, int &m);
-  void readElements(const char *file_name, int n, int m, int *data);
-  long long findMinDiagonalSum(int n, int m, const int *data);
-}
+#include "matrix-io.hpp"
+#include "diagonal.hpp"
 
 int main(int argc, char *argv[])
 {
@@ -74,78 +69,4 @@ int main(int argc, char *argv[])
     std::cerr << e.what() << '\n';
     return 2;
   }
-}
-
-void maksimov::readSize(const char *file_name, int &n, int &m)
-{
-  std::ifstream file(file_name);
-  if (!file)
-  {
-    throw std::runtime_error("Error open file");
-  }
-
-  if (!(file >> n >> m))
-  {
-    throw std::runtime_error("Cannot read matrix size");
-  }
-
-  if (n < 0 || m < 0)
-  {
-    throw std::length_error("Matrix very small");
-  }
-}
-
-void maksimov::readElements(const char *file_name, int n, int m, int *data)
-{
-  std::ifstream file(file_name);
-  if (!file)
-  {
-    throw std::runtime_error("Error open file");
-  }
-
-  int header_n = 0;
-  int header_m = 0;
-  if (!(file >> header_n >> header_m))
-  {
-    throw std::runtime_error("Cannot read matrix size");
-  }
-
-  for (int i = 0; i < n; ++i)
-  {
-    for (int j = 0; j < m; ++j)
-    {
-      if (!(file >> data[i * m + j]))
-      {
-        throw std::runtime_error("Cannot read matrix element");
-      }
-    }
-  }
-}
-
-long long maksimov::findMinDiagonalSum(int n, int m, const int *data)
-{
-  const int last_diagonal = n + m - 2;
-  long long min_sum = 0;
-  bool is_first = true;
-
-  for (int diagonal = 0; diagonal <= last_diagonal && n > 0 && m > 0; ++diagonal)
-  {
-    long long sum = 0;
-    for (int i = 0; i < n; ++i)
-    {
-      const int j = diagonal - i;
-      if (j >= 0 && j < m)
-      {
-        sum += data[i * m + j];
-      }
-    }
-
-    if (is_first || sum < min_sum)
-    {
-      min_sum = sum;
-      is_first = false;
-    }
-  }
-
-  return min_sum;
 }
