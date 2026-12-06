@@ -1,7 +1,7 @@
 #include "composite-shape.hpp"
 #include <stdexcept>
 #include <utility>
-#include "shape.hpp"
+#include "../common/shape.hpp"
 
 maksimov::CompositeShape::CompositeShape() noexcept:
   data_(nullptr),
@@ -44,9 +44,7 @@ maksimov::CompositeShape::~CompositeShape()
 maksimov::CompositeShape &maksimov::CompositeShape::operator=(const CompositeShape &other)
 {
   CompositeShape temp(other);
-  std::swap(data_, temp.data_);
-  std::swap(size_, temp.size_);
-  return *this;
+  return *this = std::move(temp);
 }
 
 maksimov::CompositeShape &maksimov::CompositeShape::operator=(CompositeShape &&other) noexcept
